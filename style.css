@@ -1,0 +1,76 @@
+/* ===== 1. CORES: variáveis para trocar o tema em um só lugar ===== */
+:root{
+  --fundo:#0f172a; --cartao:#1e293b; --texto:#f1f5f9; --suave:#a5b4c8;
+  --destaque:#38bdf8; --linha:#334155; --no-destaque:#0f172a;
+  color-scheme:dark;
+}
+/* Quando o <html> tem data-tema="claro", estas cores substituem as de cima */
+:root[data-tema="claro"]{
+  --fundo:#f8fafc; --cartao:#ffffff; --texto:#0f172a; --suave:#475569;
+  --destaque:#0369a1; --linha:#cbd5e1; --no-destaque:#ffffff;
+  color-scheme:light;
+}
+
+/* ===== 2. BASE ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px} /* rolagem suave, sem o menu cobrir o título */
+body{background:var(--fundo);color:var(--texto);font:400 1.05rem/1.7 Figtree,system-ui,sans-serif;transition:background .3s,color .3s}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h2{font-size:2rem;margin-bottom:1.5rem}
+a{color:var(--destaque)}
+:focus-visible{outline:3px solid var(--destaque);outline-offset:3px} /* ajuda quem navega pelo teclado */
+.container{width:min(1000px,100% - 2.5rem);margin-inline:auto}
+section{padding:4.5rem 0}
+
+/* ===== 3. MENU FIXO ===== */
+header{position:sticky;top:0;z-index:10;background:var(--fundo);border-bottom:1px solid var(--linha)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.8rem 0}
+nav ul{display:flex;flex-wrap:wrap;gap:1.2rem;list-style:none}
+nav a{color:var(--texto);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--destaque)}
+#botao-tema{background:none;border:1px solid var(--linha);color:var(--texto);border-radius:99px;padding:.35rem .9rem;cursor:pointer;font:inherit;font-size:.9rem}
+
+/* ===== 4. HERO ===== */
+.hero{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:3rem;min-height:75vh}
+.foto{width:280px;height:280px;border-radius:50%;object-fit:cover;border:3px solid var(--destaque);padding:6px;flex-shrink:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);min-height:3.5em} /* reserva espaço para a digitação não "pular" */
+#digitando::after{content:"|";color:var(--destaque);animation:piscar 1s steps(1) infinite}
+@keyframes piscar{50%{opacity:0}}
+.nome{color:var(--suave);margin:1rem 0 1.5rem}
+.botao{display:inline-block;background:var(--destaque);color:var(--no-destaque);font-weight:600;text-decoration:none;padding:.75rem 1.5rem;border-radius:8px}
+
+/* ===== 5. SOBRE ===== */
+.sobre p{max-width:65ch;color:var(--suave);margin-bottom:1rem}
+
+/* ===== 6. CARDS (Grid: as colunas se ajustam sozinhas) ===== */
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1.25rem}
+.card{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.card p{color:var(--suave);font-size:.98rem}
+.nivel{font-size:.85rem;color:var(--destaque);font-weight:600}
+.barra{height:7px;background:var(--linha);border-radius:99px;overflow:hidden}
+.barra span{display:block;height:100%;background:var(--destaque)}
+.projetos .card a{margin-top:auto;font-weight:600} /* empurra o link para o fim do card */
+
+/* ===== 7. CONTATO ===== */
+.contatos{display:flex;flex-wrap:wrap;gap:1rem}
+.contatos a{display:flex;align-items:center;gap:.6rem;background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:.8rem 1.2rem;text-decoration:none;color:var(--texto)}
+.contatos a:hover{border-color:var(--destaque)}
+.contatos svg{width:22px;height:22px;fill:none;stroke:var(--destaque);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer{border-top:1px solid var(--linha);padding:1.5rem 0;color:var(--suave);font-size:.9rem}
+
+/* ===== 8. APARECER AO ROLAR (a classe "oculto" é colocada pelo JavaScript) ===== */
+.revelar{transition:opacity .6s,transform .6s}
+.revelar.oculto{opacity:0;transform:translateY(20px)}
+
+/* ===== 9. CELULAR ===== */
+@media (max-width:720px){
+  .hero{flex-direction:column;justify-content:center;text-align:center;gap:2rem}
+  .foto{width:200px;height:200px}
+  header{position:sticky}
+  nav ul{order:3;width:100%;justify-content:space-between;gap:.5rem}
+}
+/* Respeita quem prefere menos animações */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .revelar{transition:none}
+}
